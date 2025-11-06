@@ -1,0 +1,31 @@
+[package]
+name = "image-tranformer-lib"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "image_tranformer_lib"
+crate-type = ["cdylib"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = [
+	"jpeg",
+	"png",
+	"gif",
+	"bmp",
+	"ico",
+	"tiff",
+	"pnm",
+	"webp"
+] }
+
+[profile.release]
+panic = "abort"
+strip = true
+opt-level = 3
+debug = false
+debug-assertions = false
+overflow-checks = false
+incremental = false 
+codegen-units = 1
+lto = "fat"
